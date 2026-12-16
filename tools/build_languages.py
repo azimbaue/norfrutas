@@ -38,7 +38,7 @@ def page(lang):
     a=re.sub(r'>([^<>]+)<',lambda m:'>'+tr(m[1])+'<',a)
     a=re.sub(r'(\b(?:alt|aria-label|placeholder)=")([^"]*)(")',lambda m:m[1]+tr(m[2])+m[3],a)
     a=re.sub(r'(<meta name="description" content=")([^"]*)(")',lambda m:m[1]+tr(m[2])+m[3],a)
-    a=re.sub(r'((?:href|src|poster)=")(?=((?:assets/|style\.css|app\.js)))',r'\1../',a)
+    a=re.sub(r'((?:href|src|poster)=")(?=((?:assets/|style\.css|app\.js|language\.js)))',r'\1../',a)
     pt='Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20o%20White%20Label%20da%20Norfrutas.'
     from urllib.parse import quote
     greeting={'en':'Hello, I’d like to discuss a Norfrutas White Label project.','es':'Hola, me gustaría hablar sobre un proyecto White Label de Norfrutas.'}
