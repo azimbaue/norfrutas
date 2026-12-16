@@ -55,5 +55,12 @@
 .hero-subaction{margin:16px 0 0;font-size:.95rem}
 .hero-subaction a{color:#f2ca73;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 .hero-subaction a:hover{color:#fff}
+.social-link{display:inline-flex;align-items:center;gap:10px;width:fit-content}
+.social-icon{width:22px;height:22px;flex:none;border-radius:5px;object-fit:contain}
+.foot{align-items:center}
+.foot-social{display:inline-flex;align-items:center;gap:10px}
+.foot-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;transition:transform 160ms ease,background-color 160ms ease}
+.foot-social a:hover{background:#dfd0e1;transform:translateY(-1px)}
+.foot-social .social-icon{width:24px;height:24px}
 @media(max-width:925px){.hero-inner{min-height:0;padding-block:44px;gap:24px}.hero h1{font-size:clamp(3rem,6vw,4.5rem)}.cinema-meta{flex-wrap:wrap}}
 @media(max-width:690px){.hero-inner{display:grid;grid-template-columns:minmax(0,1fr);padding-block:34px;gap:24px}.hero-copy{padding:0}.hero .hero-visual.cinema{width:100%;min-height:0}.hero h1{font-size:clamp(2.7rem,11vw,4.4rem)}.cinema-screen{border-radius:17px}.cinema-meta{align-items:flex-start}.cinema-meta>div{flex:1 1 min(170px,100%)}}

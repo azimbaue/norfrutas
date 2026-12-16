@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /midia-fonte/
+Disallow: /_headers
 
 Sitemap: https://www.norfrutas.com.br/sitemap.xml

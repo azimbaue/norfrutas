@@ -25,10 +25,15 @@ canonical_urls = {
     'es': f'{SITE_ORIGIN}/es/',
 }
 og_locales = {'pt-BR': 'pt_BR', 'en': 'en_US', 'es': 'es_ES'}
+og_descriptions = {
+    'pt-BR': 'Conheça nossas linhas e fale com o comercial sobre distribuição, representação ou White Label.',
+    'en': 'Explore our product ranges and talk to our sales team about distribution, sales representation or White Label.',
+    'es': 'Conoce nuestras líneas y habla con el equipo comercial sobre distribución, representación o White Label.',
+}
 og_image_alts = {
-    'pt-BR': 'Norfrutas — Açaí, polpas, cremes e sorvetes de Castanhal, Pará',
-    'en': 'Norfrutas — Açaí, fruit purées, dessert creams and ice cream from Castanhal, Pará',
-    'es': 'Norfrutas — Açaí, pulpas, cremas y helados de Castanhal, Pará',
+    'pt-BR': 'Logo oficial da Norfrutas',
+    'en': 'Official Norfrutas logo',
+    'es': 'Logotipo oficial de Norfrutas',
 }
 abbr = {'pt-BR': 'PT', 'en': 'EN', 'es': 'ES'}
 labels = {'pt-BR': 'Idioma', 'en': 'Language', 'es': 'Idioma'}
@@ -69,9 +74,9 @@ def build_seo_tags(s, lang):
     title_m = re.search(r'<title>([^<]+)</title>', s)
     desc_m = re.search(r'<meta name="description" content="([^"]*)">', s)
     title = html.unescape(title_m.group(1)) if title_m else 'Norfrutas'
-    desc = html.unescape(desc_m.group(1)) if desc_m else ''
+    desc = og_descriptions.get(lang) or (html.unescape(desc_m.group(1)) if desc_m else '')
     url = canonical_urls[lang]
-    og_image = f'{SITE_ORIGIN}/assets/og-norfrutas.jpg'
+    og_image = f'{SITE_ORIGIN}/assets/og-norfrutas-logo-v2.jpg'
     alt_locales = ''.join(
         f'<meta property="og:locale:alternate" content="{og_locales[l]}">'
         for l in names if l != lang
@@ -126,7 +131,7 @@ def build_seo_tags(s, lang):
                     'addressRegion': 'PA',
                     'addressCountry': 'BR',
                 },
-                'sameAs': ['https://www.instagram.com/acainorfrutas/'],
+                'sameAs': ['https://www.instagram.com/acainorfrutas/', 'https://www.facebook.com/acainorfrutas'],
                 'contactPoint': {
                     '@type': 'ContactPoint',
                     'contactType': 'sales',
@@ -162,7 +167,7 @@ def page(base_src, lang):
             trailing = raw[len(raw.rstrip()) :]
             return leading + html.escape(words[key][idx], quote=True) + trailing
         if record and key and not (
-            key in {'Norfrutas', 'White Label', 'Açaí Brasil', '●', '•', '·', 'norfrutas@hotmail.com', '@acainorfrutas'}
+            key in {'Norfrutas', 'White Label', 'Açaí Brasil', '●', '•', '·', 'norfrutas@hotmail.com', '@acainorfrutas', 'Instagram: @acainorfrutas', 'Facebook: /acainorfrutas'}
             or key.startswith('WhatsApp:')
         ):
             misses.add(key)

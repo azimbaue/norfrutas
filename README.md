@@ -17,7 +17,7 @@ py -m http.server 8000 --bind 127.0.0.1
 - `index.html`: página principal em português do Brasil (`/`).
 - `en/index.html` e `es/index.html`: versões em inglês dos EUA (`/en/`) e espanhol (`/es/`).
 - `style.css`, `app.js` e `language.js`: visual, menu, filtros, animações, controle de vídeo, preservação de seção no seletor de idioma e prévia da mensagem de WhatsApp.
-- `assets/`: mídias publicadas (`filme-norfrutas.mp4`, `filme-norfrutas.webp`, `og-norfrutas.jpg`, `favicon.png`, `apple-touch-icon.png` e imagens de produto).
+- `assets/`: mídias publicadas (`filme-norfrutas.mp4`, `filme-norfrutas.webp`, `og-norfrutas-logo-v2.jpg`, `favicon.png`, `apple-touch-icon.png` e imagens de produto).
 - `robots.txt` e `sitemap.xml`: indexação e mapa do site na raiz (`tools/` e `midia-fonte/` bloqueados no `robots.txt`).
 - `tools/translations.psv` e `tools/build_languages.py`: tabela e gerador para manter `en/index.html` e `es/index.html` sincronizados a partir de `index.html`.
 - `midia-fonte/`: originais para futuras edições; a cena de creme e a imagem de polpas são ilustrativas.
@@ -30,7 +30,7 @@ py -m http.server 8000 --bind 127.0.0.1
 - `/es/index.html` -> responde `https://www.norfrutas.com.br/es/` (HTTP 200)
 - `/robots.txt` -> `https://www.norfrutas.com.br/robots.txt` (HTTP 200)
 - `/sitemap.xml` -> `https://www.norfrutas.com.br/sitemap.xml` (HTTP 200)
-- `/assets/og-norfrutas.jpg` -> imagem de compartilhamento (HTTP 200)
+- `/assets/og-norfrutas-logo-v2.jpg` -> imagem de compartilhamento (HTTP 200)
 
 ## Redirecionamento dos endereços antigos `/dist/` (sem loop, preservando query e âncora)
 
@@ -92,6 +92,47 @@ location ~* ^/dist/(.+)$                  { return 301 /$1$is_args$args; }
   ]
 }
 ```
+
+## Cabeçalhos de segurança HTTP (guia OWASP)
+
+As três páginas (`index.html`, `en/index.html` e `es/index.html`) já incluem `<meta http-equiv="Content-Security-Policy">` (restringindo scripts, estilos, imagens e vídeo apenas à própria origem `'self'`) e `<meta name="referrer" content="strict-origin-when-cross-origin">`.
+
+Por especificação dos navegadores, proteções contra incorporação em `<iframe>` (`frame-ancestors 'none'` e `X-Frame-Options: DENY`), HSTS (`Strict-Transport-Security`), `X-Content-Type-Options: nosniff` e `Permissions-Policy` **só têm efeito quando enviadas como cabeçalhos HTTP pelo servidor ou proxy/CDN**.
+
+> **Atenção:** hospedagens que não permitem cabeçalhos HTTP personalizados (como o GitHub Pages puro) exigem um proxy na frente do domínio (por exemplo, **Cloudflare** com *HTTP Response Header Modification Rules*) ou hospedagem que suporte `_headers` (Cloudflare Pages / Netlify), `.htaccess` (Apache), Nginx ou `vercel.json`.
+
+O arquivo `_headers` na raiz já está pronto para **Cloudflare Pages** e **Netlify**. Ele inicia o HSTS de forma conservadora (`max-age=86400`, 1 dia) para validação segura antes de elevar para 1 ano (`max-age=31536000; includeSubDomains`).
+
+### Apache (`.htaccess`)
+
+```apache
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=86400; includeSubDomains" "expr=%{HTTPS} == 'on'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+```
+
+### Nginx
+
+```nginx
+add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" always;
+add_header Strict-Transport-Security "max-age=86400; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+```
+
+### Validação recomendada antes de ativar HSTS de 1 ano
+
+1. Teste em ambiente de homologação/cópia de teste com os cabeçalhos ativos e confira no DevTools (`Console` e `Network`) que há **0 violações de CSP** ao: reproduzir/pausar o vídeo, filtrar o catálogo, abrir o modal de produto, trocar de idioma e preparar a mensagem para o WhatsApp.
+2. Só depois de confirmar HTTPS estável em `www.norfrutas.com.br` e em todos os subdomínios, aumente o HSTS para `max-age=31536000; includeSubDomains`.
 
 ## Backup e reversão
 
