@@ -62,5 +62,21 @@
 .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;transition:transform 160ms ease,background-color 160ms ease}
 .foot-social a:hover{background:#dfd0e1;transform:translateY(-1px)}
 .foot-social .social-icon{width:24px;height:24px}
+.about-wrap{padding-block:74px;display:grid;gap:34px}
+.about-wrap .about-inner{padding-block:0;grid-template-columns:1fr 1.05fr;gap:46px}
+.about-feature,.about-gallery figure{margin:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #d7bfda}
+.about-feature img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about-feature figcaption,.about-gallery figcaption{padding:14px 16px;display:grid;gap:3px}
+.about-feature figcaption strong,.about-gallery figcaption strong{font-size:.96rem;color:var(--ink)}
+.about-feature figcaption span,.about-gallery figcaption span{font-size:.88rem;color:var(--muted);line-height:1.45}
+.about-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.about-pillars article{background:#fff;border:1px solid #d7bfda;border-radius:16px;padding:20px 18px}
+.about-pillars h3{font-size:1.12rem;color:var(--purple);margin:0 0 7px}
+.about-pillars p{margin:0;font-size:.93rem;color:var(--muted);max-width:none}
+.about-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.about-gallery img{width:100%;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:925px){.about-wrap{padding-block:58px;gap:26px}.about-wrap .about-inner{gap:28px}}
+@media(max-width:760px){.about-wrap .about-inner,.about-pillars,.about-gallery{grid-template-columns:1fr}}
+@media(max-width:690px){.about-wrap{padding-block:44px;gap:22px}.about-pillars article{padding:16px}}
 @media(max-width:925px){.hero-inner{min-height:0;padding-block:44px;gap:24px}.hero h1{font-size:clamp(3rem,6vw,4.5rem)}.cinema-meta{flex-wrap:wrap}}
 @media(max-width:690px){.hero-inner{display:grid;grid-template-columns:minmax(0,1fr);padding-block:34px;gap:24px}.hero-copy{padding:0}.hero .hero-visual.cinema{width:100%;min-height:0}.hero h1{font-size:clamp(2.7rem,11vw,4.4rem)}.cinema-screen{border-radius:17px}.cinema-meta{align-items:flex-start}.cinema-meta>div{flex:1 1 min(170px,100%)}}
