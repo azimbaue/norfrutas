@@ -167,7 +167,7 @@ def page(base_src, lang):
             trailing = raw[len(raw.rstrip()) :]
             return leading + html.escape(words[key][idx], quote=True) + trailing
         if record and key and not (
-            key in {'Norfrutas', 'White Label', 'Açaí Brasil', '●', '•', '·', 'norfrutas@hotmail.com', '@acainorfrutas', 'Instagram: @acainorfrutas', 'Facebook: /acainorfrutas'}
+            key in {'Norfrutas', 'White Label', 'Açaí Brasil', '●', '•', '·', 'norfrutas@hotmail.com', '@acainorfrutas', 'Instagram: @acainorfrutas', 'Facebook: /acainorfrutas', 'Gambare'}
             or key.startswith('WhatsApp:')
         ):
             misses.add(key)

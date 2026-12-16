@@ -57,7 +57,9 @@
 .hero-subaction a:hover{color:#fff}
 .social-link{display:inline-flex;align-items:center;gap:10px;width:fit-content}
 .social-icon{width:22px;height:22px;flex:none;border-radius:5px;object-fit:contain}
-.foot{align-items:center}
+.foot{align-items:center;flex-wrap:wrap}
+.foot-credit a{display:inline-block;padding-block:4px;color:var(--purple);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.foot-credit a:hover{color:var(--ink)}
 .foot-social{display:inline-flex;align-items:center;gap:10px}
 .foot-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;transition:transform 160ms ease,background-color 160ms ease}
 .foot-social a:hover{background:#dfd0e1;transform:translateY(-1px)}
