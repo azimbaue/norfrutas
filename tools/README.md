@@ -1,0 +1,2 @@
+# Idiomas
+Edite a página principal em dist/index.html. Para novos textos visíveis, complete tools/translations.psv (português do Brasil, inglês e espanhol), atualize os textos interativos em dist/app.js quando necessário e rode `python tools/build_languages.py`. Revise e publique juntos dist/index.html, dist/en/index.html e dist/es/index.html. A raiz permanece em português, sem redirecionamento automático.
