@@ -47,10 +47,13 @@
 .cinema-meta>div{min-width:0}
 .cinema-meta strong{display:block;font-size:.98rem;line-height:1.2}
 .cinema-meta small{display:block;font-size:.82rem;color:#e8d6e9;line-height:1.4;margin-top:5px}
-.cinema-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px;border-radius:99px;border:1px solid #dcbedb6b;background:#2d173b;color:#fff;white-space:nowrap;font-size:.88rem;font-weight:650}
-.cinema-toggle:hover{background:#57315d}
-.cinema-toggle:focus-visible{outline:2px solid #ffcd4d;outline-offset:3px}
-.cinema-icon{width:12px;height:12px;display:inline-block;background:#ffe074;clip-path:polygon(12% 0%,100% 50%,12% 100%)}
-.cinema.is-playing .cinema-icon{clip-path:polygon(14% 0,38% 0,38% 100%,14% 100%,14% 0,63% 0,86% 0,86% 100%,63% 100%,63% 0)}
+.cinema-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;padding:8px 15px;border-radius:99px;border:1px solid #e7c9e699;background:#3a1d4d;color:#fff;white-space:nowrap;font-size:.88rem;font-weight:650;touch-action:manipulation}
+.cinema-toggle:hover{background:#57315d;border-color:#ffcd4d}
+.cinema-toggle:focus-visible{outline:3px solid #ffcd4d;outline-offset:3px}
+.cinema-icon{width:12px;height:12px;display:inline-block;flex:none;background:#ffe074;clip-path:polygon(12% 0%,100% 50%,12% 100%)}
+.cinema.is-playing .cinema-icon{background:transparent;clip-path:none;border-inline:3.5px solid #ffe074}
+.hero-subaction{margin:16px 0 0;font-size:.95rem}
+.hero-subaction a{color:#f2ca73;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.hero-subaction a:hover{color:#fff}
 @media(max-width:925px){.hero-inner{min-height:0;padding-block:44px;gap:24px}.hero h1{font-size:clamp(3rem,6vw,4.5rem)}.cinema-meta{flex-wrap:wrap}}
 @media(max-width:690px){.hero-inner{display:grid;grid-template-columns:minmax(0,1fr);padding-block:34px;gap:24px}.hero-copy{padding:0}.hero .hero-visual.cinema{width:100%;min-height:0}.hero h1{font-size:clamp(2.7rem,11vw,4.4rem)}.cinema-screen{border-radius:17px}.cinema-meta{align-items:flex-start}.cinema-meta>div{flex:1 1 min(170px,100%)}}

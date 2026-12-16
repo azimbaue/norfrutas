@@ -19,7 +19,7 @@ words['Norfrutas | Açaí, polpas e sorvetes para o seu negócio'] = (
     'Norfrutas | Açaí, pulpas y helados para tu negocio',
 )
 names = {'pt-BR': 'Português do Brasil', 'en': 'English (US)', 'es': 'Español'}
-paths = {'pt-BR': 'index.html', 'en': 'en/index.html', 'es': 'es/index.html'}
+paths = {'pt-BR': './', 'en': 'en/', 'es': 'es/'}
 canonical_urls = {
     'pt-BR': f'{SITE_ORIGIN}/',
     'en': f'{SITE_ORIGIN}/en/',
@@ -41,8 +41,15 @@ def prefix(lang):
 
 
 def switch(lang):
+    def rel_href(target_lang):
+        if lang == target_lang:
+            return './'
+        if lang == 'pt-BR':
+            return paths[target_lang]
+        return '../' if target_lang == 'pt-BR' else '../' + paths[target_lang]
+
     links = ''.join(
-        f'<a href="{prefix(lang)}{paths[l]}" lang="{locale[l]}" hreflang="{locale[l]}" '
+        f'<a href="{rel_href(l)}" lang="{locale[l]}" hreflang="{locale[l]}" '
         f'aria-label="{names[l]}" title="{names[l]}"'
         + (' aria-current="page"' if lang == l else '')
         + f'>{abbr[l]}</a>'
