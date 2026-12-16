@@ -26,6 +26,6 @@ Para abrir diretamente, dê dois cliques em `index.html` na raiz da pasta Norfru
 
 Guarde este ZIP original. Se usar GitHub, crie um repositório privado separado e registre um primeiro commit antes de editar. No Antigravity, peça uma alteração por vez no projeto existente, sem recriar o site.
 
-Para uma hospedagem nova, publique o conteúdo de `dist/` na raiz do endereço. Revisão antes de lançamento: confirmar os dados e imagens do catálogo, testar as três rotas, o vídeo e o contato. O arquivo HTML está com `noindex,nofollow`, como na prévia; reveja isso somente se quiser indexar a versão pública. O `noindex` não é uma proteção de acesso. Configure a privacidade no novo serviço de hospedagem.
+Para publicação, envie o conteúdo de `dist/` para a raiz de `https://www.norfrutas.com.br`. O pacote de produção já inclui `robots.txt`, `sitemap.xml`, `canonical`, `hreflang`, Open Graph (`og-norfrutas.jpg`), favicons e dados estruturados (JSON-LD) prontos para indexação nos três idiomas.
 
 Alterar os arquivos desta cópia não modifica a prévia original do ChatGPT Sites, o domínio oficial nem registros de e-mail. A configuração de publicação e de acesso é feita separadamente.
