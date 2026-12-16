@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two translated pages from dist/index.html and the translation table."""
+"""Build the two translated pages from index.html and the translation table."""
 import html
 import json
 import re
@@ -8,8 +8,7 @@ from urllib.parse import quote
 
 SITE_ORIGIN = 'https://www.norfrutas.com.br'
 root = Path(__file__).resolve().parents[1]
-dist = root / 'dist'
-src = (dist / 'index.html').read_text(encoding='utf-8')
+src = (root / 'index.html').read_text(encoding='utf-8')
 words = {}
 for line in (root / 'tools/translations.psv').read_text(encoding='utf-8').splitlines():
     pt, en, es = line.split('|')
@@ -203,7 +202,7 @@ def with_nav_and_seo(s, lang):
 
 clean_src = strip_generated(src)
 for lg in ('en', 'es'):
-    p = dist / lg / 'index.html'
+    p = root / lg / 'index.html'
     p.parent.mkdir(exist_ok=True)
     p.write_text(with_nav_and_seo(page(clean_src, lg), lg), encoding='utf-8')
-(dist / 'index.html').write_text(with_nav_and_seo(clean_src, 'pt-BR'), encoding='utf-8')
+(root / 'index.html').write_text(with_nav_and_seo(clean_src, 'pt-BR'), encoding='utf-8')

@@ -1,30 +1,29 @@
-# Norfrutas | Projeto editável do site institucional
+# Norfrutas | Site institucional
 
-Site estático da **Norfrutas** preparado para publicação em `https://www.norfrutas.com.br/`, com versões em português do Brasil (`/`), inglês dos EUA (`/en/`) e espanhol (`/es/`), vídeo cinematográfico na abertura e fluxo comercial via WhatsApp.
+Site estático da **Norfrutas** organizado diretamente na raiz para publicação em `https://www.norfrutas.com.br/`, com versões em português do Brasil (`/`), inglês dos EUA (`/en/`) e espanhol (`/es/`), vídeo cinematográfico na abertura e fluxo comercial via WhatsApp.
 
 ## Testar localmente no Windows
 
-Para abrir diretamente sem servidor, dê dois cliques em `index.html` na raiz da pasta `Norfrutas` (arquivo apenas de prévia local, com `noindex,nofollow`). Para testar como em produção (servindo `dist/` na raiz, com rotas `/`, `/en/` e `/es/`):
+Para abrir diretamente sem servidor, dê dois cliques em `index.html` na raiz da pasta `Norfrutas`. Para testar como em produção (com rotas limpas `/`, `/en/` e `/es/`):
 
 ```powershell
-py -m http.server 8000 --bind 127.0.0.1 --directory dist
+py -m http.server 8000 --bind 127.0.0.1
 ```
 
-(Ou usando Node.js apontando a raiz do servidor estático para `dist/`.) Depois acesse `http://127.0.0.1:8000/`, `http://127.0.0.1:8000/en/` e `http://127.0.0.1:8000/es/`.
+(Ou usando Node.js servindo a raiz da pasta `Norfrutas`.) Depois acesse `http://127.0.0.1:8000/`, `http://127.0.0.1:8000/en/` e `http://127.0.0.1:8000/es/`.
 
-## Onde editar
+## Estrutura do projeto
 
-- `dist/index.html`: página principal em português do Brasil (`/`).
-- `tools/translations.psv` e `tools/build_languages.py`: tabela e gerador para manter `dist/en/index.html` (`/en/`) e `dist/es/index.html` (`/es/`) sincronizados.
-- `dist/style.css`, `dist/app.js` e `dist/language.js`: visual, menu, filtros, animações, controle de vídeo, preservação de seção no seletor de idioma e prévia da mensagem de WhatsApp.
-- `dist/assets`: mídias publicadas (`filme-norfrutas.mp4`, `filme-norfrutas.webp`, `og-norfrutas.jpg`, `favicon.png`, `apple-touch-icon.png` e imagens de produto). A pasta `midia-fonte` guarda originais para futuras edições; a cena de creme e a imagem de polpas são ilustrativas.
+- `index.html`: página principal em português do Brasil (`/`).
+- `en/index.html` e `es/index.html`: versões em inglês dos EUA (`/en/`) e espanhol (`/es/`).
+- `style.css`, `app.js` e `language.js`: visual, menu, filtros, animações, controle de vídeo, preservação de seção no seletor de idioma e prévia da mensagem de WhatsApp.
+- `assets/`: mídias publicadas (`filme-norfrutas.mp4`, `filme-norfrutas.webp`, `og-norfrutas.jpg`, `favicon.png`, `apple-touch-icon.png` e imagens de produto).
+- `robots.txt` e `sitemap.xml`: indexação e mapa do site na raiz (`tools/` e `midia-fonte/` bloqueados no `robots.txt`).
+- `tools/translations.psv` e `tools/build_languages.py`: tabela e gerador para manter `en/index.html` e `es/index.html` sincronizados a partir de `index.html`.
+- `midia-fonte/`: originais para futuras edições; a cena de creme e a imagem de polpas são ilustrativas.
 - Mantenha o WhatsApp comercial em `(91) 98877-5308`. O formulário apenas prepara a mensagem para revisão e não armazena nem envia dados automaticamente.
 
-## Publicação na raiz de `https://www.norfrutas.com.br/`
-
-Publique **somente o conteúdo interno de `dist/`** na pasta pública raiz do domínio (ex.: `public_html/`, `www/` ou diretório de saída configurado como `dist`). **Não envie o `index.html` da raiz do repositório** (ele existe apenas para prévia local e redireciona para `dist/index.html`).
-
-Estrutura esperada na raiz publicada:
+## Estrutura publicada em `https://www.norfrutas.com.br/`
 
 - `/index.html` -> responde `https://www.norfrutas.com.br/` (HTTP 200)
 - `/en/index.html` -> responde `https://www.norfrutas.com.br/en/` (HTTP 200)
@@ -35,7 +34,7 @@ Estrutura esperada na raiz publicada:
 
 ## Redirecionamento dos endereços antigos `/dist/` (sem loop, preservando query e âncora)
 
-Como a raiz publicada não terá mais uma pasta `/dist/` nem o antigo `index.html` que redirecionava para `/dist/`, redirecionar `/dist/*` para `/*` não cria loop. Os navegadores preservam automaticamente o fragmento `#secao` (âncora) em redirecionamentos `301`, e as regras abaixo preservam a query string (`?utm_source=...`):
+Como a pasta `/dist/` não existe mais na raiz publicada, redirecionar `/dist/*` para `/*` não cria loop. Os navegadores preservam automaticamente o fragmento `#secao` (âncora) em redirecionamentos `301`, e as regras abaixo preservam a query string (`?utm_source=...`):
 
 ### Apache (`.htaccess` na raiz publicada)
 
@@ -61,9 +60,9 @@ location ~* ^/dist/(.+)$                  { return 301 /$1$is_args$args; }
 - Habilite **Preserve query string** nas regras (o `#hash` é mantido pelo navegador):
   - `/dist/en` e `/dist/en/*` -> `301` para `https://www.norfrutas.com.br/en/`
   - `/dist/es` e `/dist/es/*` -> `301` para `https://www.norfrutas.com.br/es/`
-  - `/dist` e `/dist/index.html` e `/dist/` -> `301` para `https://www.norfrutas.com.br/`
+  - `/dist`, `/dist/` e `/dist/index.html` -> `301` para `https://www.norfrutas.com.br/`
 
-### Netlify (`_redirects` dentro da raiz publicada)
+### Netlify (`_redirects` na raiz publicada)
 
 ```txt
 /dist/en/index.html  /en/  301!
@@ -96,5 +95,4 @@ location ~* ^/dist/(.+)$                  { return 301 /$1$is_args$args; }
 
 ## Backup e reversão
 
-- Antes de subir a nova versão na hospedagem, faça cópia completa da pasta pública atual do servidor (ex.: `backup-public_html-YYYY-MM-DD`).
-- No repositório local, o estado anterior às alterações foi preservado na branch local `backup-antes-ajustes-2026-12-16`. Para reverter localmente: `git checkout backup-antes-ajustes-2026-12-16` (ou restaurar a cópia de segurança na hospedagem).
+- No repositório local, o estado anterior com a pasta `dist/` está preservado nos commits anteriores (`77de97e` e branch `backup-antes-ajustes-2026-12-16`).
